@@ -6,6 +6,8 @@ COPY pom.xml .
 # Cache deps to speed up rebuilds
 RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests dependency:go-offline
 
+RUn git clone https://github.com/2300033437Rangasai/docker-ecommerce-backend.git .
+
 COPY src ./src
 RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests clean install package
 
